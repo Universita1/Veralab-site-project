@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veralab - Premium Skincare Boutique</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+   
+    <style>
+        /* --- DESIGN SYSTEM PREMIUM --- */
+        :root {
+            --primary: #E5007D;
+            --primary-hover: #C4006A;
+            --secondary: #FFF0F5;
+            --bg-body: #FAFAFA;
+            --surface: #FFFFFF;
+            --text-dark: #222222;
+            --text-muted: #666666;
+            --border-light: #EAEAEA;
+            --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.04);
+            --shadow-hover: 0 15px 50px rgba(229, 0, 125, 0.12);
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-pill: 50px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+       
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button, input, select, textarea { font-family: 'Poppins', sans-serif; }
+        h1, h2, h3, .logo { font-family: 'Playfair Display', serif; }
+
+        /* --- BOTTONI ELEGANTI --- */
+        .btn {
+            background: var(--surface); color: var(--text-dark);
+            padding: 14px 32px; font-size: 0.9rem; font-weight: 600;
+            border-radius: var(--radius-pill); border: 1px solid var(--border-light);
+            cursor: pointer; text-transform: uppercase; letter-spacing: 1px;
+            transition: var(--transition); display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); border-color: #ccc; }
+        .btn.primary { background: var(--primary); color: white; border: none; box-shadow: 0 8px 20px rgba(229, 0, 125, 0.2); }
+        .btn.primary:hover { background: var(--primary-hover); box-shadow: 0 12px 25px rgba(229, 0, 125, 0.3); }
+        .btn.secondary { background: var(--secondary); color: var(--primary); border: none; }
+        .btn.secondary:hover { background: #FCE1EE; }
+
+        /* --- GATEWAY OVERLAY --- */
+        #gateway-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(250, 250, 250, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            z-index: 10000; display: flex; justify-content: center;
+            align-items: flex-start;
+            padding: 60px 20px; overflow-y: auto;
+        }
+
+        .gateway-content {
+            margin: auto; text-align: center; max-width: 700px; width: 100%;
+            background: var(--surface); padding: 70px 50px; position: relative;
+            border-radius: var(--radius-lg); box-shadow: var(--shadow-soft);
+            animation: fadeUp 0.6s ease;
+        }
+        .gateway-content h2 { font-size: 3rem; font-weight: 600; color: var(--text-dark); margin-bottom: 20px; line-height: 1.2; }
+        .gateway-content h2 .logo-text { font-family: 'Playfair Display', serif; font-weight: 700; letter-spacing: -0.5px; }
+        .gateway-content h2 .logo-text span { color: var(--primary); }
+        .gateway-content p.intro-text { font-size: 1.1rem; font-weight: 300; margin-bottom: 40px; color: var(--text-muted); }
+        .btn-container { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        
+        /* LANGUAGE SELECTOR IN ALTO A DESTRA NEL RIQUADRO */
+        .gateway-lang-screen { position: fixed; top: 0px; right: 0px; z-index: 10005; }
+
+        /* --- LANGUAGE SELECTOR (STILE MINIMAL CON BANDIERE SVG) --- */
+        .lang-selector { position: relative; display: inline-block; }
+        .lang-btn { 
+            background: none; border: none; font-size: 0.85rem; cursor: pointer; display: flex; 
+            align-items: center; gap: 8px; font-family: 'Poppins', sans-serif; font-weight: 300; 
+            letter-spacing: 1px; color: var(--text-dark); transition: var(--transition); 
+        }
+        .lang-btn:hover { color: var(--primary); }
+        .lang-menu { 
+            display: none; position: absolute; top: 100%; right: 0; background: var(--surface); 
+            box-shadow: var(--shadow-soft); border-radius: 8px; overflow: hidden; z-index: 1000; 
+            min-width: 100px; border: 1px solid var(--border-light); margin-top: 8px; 
+        }
+        .lang-menu.show { display: block; animation: fadeUp 0.2s ease; }
+        .lang-menu div { 
+            padding: 10px 15px; cursor: pointer; transition: var(--transition); font-size: 0.85rem; 
+            font-weight: 300; letter-spacing: 1px; display: flex; gap: 10px; align-items: center; 
+        }
+        .lang-menu div:hover { background: var(--secondary); color: var(--primary); }
+
+        .flag-icon {
+            width: 16px; height: 11px; display: inline-block; border-radius: 2px;
+            box-shadow: 0 0 2px rgba(0,0,0,0.2); flex-shrink: 0; overflow: hidden;
+        }
+
+        /* --- SEZIONE MINORENNI --- */
+        #minor-content { display: none; width: 100%; max-width: 1200px; margin: 0 auto; padding: 60px 5%; animation: fadeUp 0.5s ease; }
+        .minor-products-title { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 600; text-align: center; margin-bottom: 40px; }
+       
+        .minor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 60px; }
+        .minor-prod-card {
+            background: var(--surface); padding: 30px; border-radius: var(--radius-md);
+            text-align: center; box-shadow: var(--shadow-soft); transition: var(--transition); border: 1px solid transparent;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .minor-prod-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: var(--secondary); }
+        .minor-image-container {
+            width: 80px; height: 80px; margin: 0 auto 20px auto; background: var(--secondary);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: var(--transition);
+        }
+        .minor-prod-card:hover .minor-image-container { transform: scale(1.1); }
+        .minor-image-container svg { width: 40px; height: 40px; color: var(--primary); }
+        .minor-prod-card h4 { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1.2rem; margin-bottom: 15px; color: var(--text-dark); }
+        .view-specs-link { display: block; margin-top: 10px; font-size: 0.85rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 1px; transition: var(--transition); cursor: pointer; }
+        .minor-prod-card:hover .view-specs-link { color: var(--primary); }
+
+        /* --- DETTAGLIO SPECIFICHE MINORI --- */
+        #minor-detail-section { display: none; background: var(--surface); padding: 50px; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); max-width: 800px; width: 100%; margin: 40px auto; animation: fadeUp 0.5s ease; }
+        .minor-detail-header { display: flex; align-items: center; gap: 30px; margin-bottom: 40px; }
+        .minor-detail-icon { width: 80px; height: 80px; background: var(--secondary); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: var(--primary); }
+        .minor-detail-icon svg { width: 40px; height: 40px; }
+        .minor-detail-title { font-size: 2.5rem; font-weight: 600; }
+        .minor-detail-block { margin-bottom: 30px; }
+        .minor-detail-block h4 { color: var(--text-muted); text-transform: uppercase; font-size: 0.85rem; font-weight: 600; letter-spacing: 1px; margin-bottom: 10px; }
+        .minor-detail-block p { font-size: 1.1rem; font-weight: 400; line-height: 1.7; color: var(--text-dark); }
+
+        /* --- HEADER ADULTI E MINORI --- */
+        header {
+            padding: 15px 5%; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-light); transition: var(--transition);
+        }
+        .logo { font-weight: 700; font-size: 2rem; color: var(--text-dark); letter-spacing: -0.5px; }
+        .logo span { color: var(--primary); }
+        .header-actions { display: flex; align-items: center; gap: 20px; }
+        .icon-btn { background: none; border: none; cursor: pointer; position: relative; color: var(--text-dark); transition: var(--transition); display: flex; align-items: center; }
+        .icon-btn:hover { color: var(--primary); }
+        .icon-btn svg { width: 28px; height: 28px; stroke-width: 1.5; }
+        .cart-counter {
+            position: absolute; top: -5px; right: -8px; background: var(--primary); color: white;
+            font-size: 0.7rem; font-weight: 600; width: 20px; height: 20px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 5px rgba(229,0,125,0.4);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero { padding: 100px 5%; text-align: center; background: linear-gradient(180deg, var(--secondary) 0%, var(--bg-body) 100%); }
+        .hero h1 { font-size: 4rem; font-weight: 600; line-height: 1.1; margin-bottom: 25px; color: var(--text-dark); }
+        .hero p { font-size: 1.2rem; font-weight: 300; max-width: 600px; margin: 0 auto; color: var(--text-muted); }
+
+        /* --- SHOP SECTION --- */
+        .shop-section { padding: 80px 5%; max-width: 1400px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.5rem; font-weight: 600; margin-bottom: 10px; }
+        .section-header p { color: var(--text-muted); font-size: 1rem; font-weight: 300; letter-spacing: 1px; text-transform: uppercase; }
+
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+        .product-card { background: var(--surface); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-soft); transition: var(--transition); display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+        .adult-image-container {
+            width: 100%; aspect-ratio: 1 / 1; border-radius: var(--radius-md); overflow: hidden;
+            background: #F8F8F8; margin-bottom: 25px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+        }
+        .adult-image-container img { width: 80%; height: 80%; object-fit: contain; transition: transform 0.6s ease; mix-blend-mode: multiply; }
+        .product-card:hover .adult-image-container img { transform: scale(1.08); }
+       
+        .product-info { padding: 0 10px; flex-grow: 1; display: flex; flex-direction: column; }
+        .product-card h3 { font-size: 1.4rem; font-weight: 600; margin-bottom: 8px; cursor: pointer; font-family: 'Poppins', sans-serif; }
+        .product-card p { font-size: 0.95rem; font-weight: 300; color: var(--text-muted); line-height: 1.6; margin-bottom: 25px; flex-grow: 1; }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding: 0 10px 10px 10px; width: 100%; }
+        .product-price { font-size: 1.3rem; font-weight: 600; color: var(--text-dark); }
+        .btn-add { background: var(--bg-body); color: var(--text-dark); border: none; width: 45px; height: 45px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: var(--transition); }
+        .btn-add:hover { background: var(--primary); color: white; transform: rotate(90deg); }
+
+        /* --- SCHEDA TECNICA ADULTI --- */
+        #adult-detail-section { display: none; padding: 60px 5%; max-width: 1200px; margin: 0 auto; animation: fadeUp 0.5s ease; }
+        .spec-container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 40px; align-items: center; }
+        .spec-image-box { width: 100%; aspect-ratio: 4/5; border-radius: var(--radius-lg); background: #F8F8F8; display: flex; align-items: center; justify-content: center; padding: 40px; }
+        .spec-image-box img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+        .spec-info-box h2 { font-size: 3rem; font-weight: 600; margin-bottom: 15px; }
+        .spec-price { font-family: 'Poppins', sans-serif; font-size: 1.8rem; font-weight: 400; color: var(--text-muted); margin-bottom: 40px; }
+        .spec-block { margin-bottom: 30px; }
+        .spec-block h4 { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 10px; }
+        .spec-block p { font-size: 1.1rem; font-weight: 300; line-height: 1.7; color: var(--text-dark); }
+        .disclaimer-text { font-size: 0.75rem; color: var(--primary); font-style: italic; margin-top: 10px; display: block; }
+
+        /* --- NEWSLETTER E FOOTER --- */
+        .newsletter-wrapper {
+            background: var(--surface); padding: 50px; text-align: center; border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft); margin: 60px auto 40px auto; max-width: 700px; border: 1px solid var(--border-light);
+        }
+        .newsletter-wrapper h3 { font-family: 'Poppins', sans-serif; font-size: 1.2rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+        .newsletter-wrapper p { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 25px; }
+        .newsletter-form { display: flex; justify-content: center; gap: 10px; }
+        .newsletter-input { padding: 12px 24px; font-size: 0.95rem; border: 1px solid var(--border-light); border-radius: var(--radius-pill); width: 100%; max-width: 350px; outline: none; transition: var(--transition); background: var(--bg-body); }
+        .newsletter-input:focus { border-color: var(--primary); background: var(--surface); }
+
+        .site-footer { margin-top: 80px; padding: 40px 20px; display: flex; flex-direction: column; align-items: center; gap: 25px; border-top: 1px solid var(--border-light); }
+        .social-links { display: flex; gap: 25px; }
+        .social-icon { color: var(--text-muted); width: 22px; height: 22px; transition: var(--transition); cursor: pointer; }
+        .social-icon:hover { transform: translateY(-3px); color: var(--primary); }
+        .disclaimer-footer { text-align: center; font-size: 0.8rem; color: #999; font-weight: 300; max-width: 600px; line-height: 1.6; }
+
+        /* --- CARRELLO SLIDE-IN PREMIUM --- */
+        #cart-sidebar {
+            position: fixed; top: 0; right: -100%; width: 450px; max-width: 100vw; height: 100vh;
+            background: var(--surface); box-shadow: -10px 0 40px rgba(0,0,0,0.08);
+            z-index: 10001; transition: right 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); display: flex; flex-direction: column;
+        }
+        #cart-sidebar.open { right: 0; }
+        .cart-header { padding: 30px; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; }
+        .cart-header h3 { font-family: 'Poppins', sans-serif; font-size: 1.2rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin: 0; }
+        .close-cart { background: none; border: none; font-size: 2rem; color: var(--text-muted); cursor: pointer; font-weight: 300; transition: var(--transition); }
+        .close-cart:hover { color: var(--primary); transform: rotate(90deg); }
+       
+        .cart-items { flex-grow: 1; overflow-y: auto; padding: 30px; display: flex; flex-direction: column; gap: 20px; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding-bottom: 20px; border-bottom: 1px solid var(--border-light); }
+        .cart-item:last-child { border-bottom: none; }
+        .cart-item-info { display: flex; align-items: center; gap: 15px; flex-grow: 1; }
+       
+        .cart-item-media {
+            width: 70px; height: 70px; border-radius: 10px; background: #F8F8F8;
+            display: flex; align-items: center; justify-content: center; padding: 5px; flex-shrink: 0;
+        }
+        .cart-item-media img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+        .cart-item-media svg { width: 35px; height: 35px; color: var(--primary); }
+
+        .cart-item-details { display: flex; flex-direction: column; gap: 5px; }
+        .cart-item-title { font-weight: 500; font-size: 1rem; }
+        .cart-item-price { font-weight: 400; color: var(--text-muted); font-size: 0.9rem; }
+       
+        .cart-quantity-controls { display: flex; align-items: center; gap: 12px; background: var(--bg-body); border-radius: var(--radius-pill); padding: 5px 12px; }
+        .qty-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-muted); outline: none; transition: var(--transition); }
+        .qty-btn:hover { color: var(--primary); }
+        .qty-val { font-size: 0.9rem; font-weight: 500; min-width: 20px; text-align: center; }
+
+        .cart-footer { padding: 30px; border-top: 1px solid var(--border-light); background: #FAFAFA; }
+        .cart-total { font-size: 1.2rem; font-weight: 600; display: flex; justify-content: space-between; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;}
+        #cart-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.3); backdrop-filter: blur(3px); z-index: 10000; display: none; opacity: 0; transition: opacity 0.3s; }
+
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <script type="text/html" id="footer-template">
+        <footer class="site-footer">
+            <div class="social-links">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="social-icon"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" class="social-icon"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" class="social-icon"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.02 1.63 4.15 1.13 1.18 2.68 1.83 4.29 1.93v3.91c-1.39-.08-2.77-.52-3.92-1.32-.66-.46-1.22-1.05-1.63-1.74v6.23c0 1.56-.4 3.09-1.16 4.41-.85 1.41-2.14 2.51-3.66 3.12-1.49.57-3.13.7-4.69.36-1.5-.37-2.88-1.23-3.88-2.43-1.07-1.33-1.61-3.04-1.52-4.75.13-1.83.99-3.55 2.4-4.69 1.48-1.16 3.4-1.71 5.27-1.51v3.96c-.84-.13-1.72.04-2.43.52-.72.53-1.11 1.43-1.06 2.33.05.97.64 1.84 1.51 2.24.78.33 1.67.28 2.4-.14.63-.39.99-1.08.99-1.82V0z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" class="social-icon"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </div>
+            <div class="disclaimer-footer" data-i18n="footerDesc">Progetto universitario a scopo puramente didattico ed esemplificativo. Non ha fini commerciali e non intende in alcun modo violare o intaccare il nome e i diritti del marchio registrato VeraLab.</div>
+        </footer>
+    </script>
+
+    <!-- BANDIERE SVG RIUTILIZZABILI -->
+    <svg style="display: none;">
+        <defs>
+            <g id="flag-it-svg"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></g>
+            <g id="flag-en-svg"><rect width="5" height="3" fill="#fff"/><rect y="1" width="5" height="1" fill="#cf142b"/><rect x="2" width="1" height="3" fill="#cf142b"/></g>
+            <g id="flag-fr-svg"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ed2939"/></g>
+            <g id="flag-es-svg"><rect width="3" height="2" fill="#aa151b"/><rect y="0.5" width="3" height="1" fill="#f1bf00"/></g>
+        </defs>
+    </svg>
+
+    <!-- GATEWAY OVERLAY -->
+    <div id="gateway-overlay">
+        
+        <div class="gateway-content" id="choice-content">
+            <!-- SELETTORE LINGUA INTERNO AL RIQUADRO IN ALTO A DESTRA (vicino alla B) -->
+            <div class="lang-selector gateway-lang-screen">
+                <button class="lang-btn" onclick="toggleLangMenu('gateway-lang-menu')">
+                    <svg class="flag-icon current-lang-flag-svg" viewBox="0 0 3 2"><use href="#flag-it-svg"/></svg>
+                    <span class="current-lang-code">IT</span> 
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="lang-menu" id="gateway-lang-menu">
+                    <div onclick="setLanguage('it')"><svg class="flag-icon" viewBox="0 0 3 2"><use href="#flag-it-svg"/></svg> IT</div>
+                    <div onclick="setLanguage('en')"><svg class="flag-icon" viewBox="0 0 5 3"><use href="#flag-en-svg"/></svg> EN</div>
+                    <div onclick="setLanguage('fr')"><svg class="flag-icon" viewBox="0 0 3 2"><use href="#flag-fr-svg"/></svg> FR</div>
+                    <div onclick="setLanguage('es')"><svg class="flag-icon" viewBox="0 0 3 2"><use href="#flag-es-svg"/></svg> ES</div>
+                </div>
+            </div>
+
+            <h2 data-i18n="gatewayTitle">Welcome to <span class="logo-text">VERA<span>LAB</span></span></h2>
+            <p class="intro-text" data-i18n="gatewayIntro">Per offrirti i prodotti più adatti e sicuri per la tua pelle, ti chiediamo di indicare la tua fascia d'età.</p>
+            <div class="btn-container">
+                <button class="btn" onclick="showMinorMain()"> <16 (Keep it simple)</button>
+                <button class="btn primary" onclick="enterAdultSite()">16+ (Level up)</button>
+            </div>
+            <div class="footer-placeholder" style="margin-top: 40px; border:none; padding:0;"></div>
+        </div>
+    </div>
+
+    <div id="main-store-content" style="display: none;">
+        <header>
+            <div class="logo">VERA<span>LAB</span></div>
+            <div class="header-actions">
+                <button class="btn secondary" style="padding: 8px 16px; font-size: 0.8rem;" onclick="returnToGateway()" data-i18n="changeAge">Cambia Età</button>
+                
+                <!-- MENU LINGUA HEADER -->
+                <div class="lang-selector">
+                    <button class="lang-btn" onclick="toggleLangMenu('header-lang-menu')">
+                        <svg class="flag-icon current-lang-flag-svg" viewBox="0 0 3 2"><use href="#flag-it-svg"/></svg>
+                        <span class="current-lang-code">IT</span> 
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="lang-menu" id="header-lang-menu">
+                        <div onclick="setLanguage('it')"><svg class="flag-icon" viewBox="0 0 3 2"><use href="#flag-it-svg"/></svg> IT</div>
+                        <div onclick="setLanguage('en')"><svg class="flag-icon" viewBox="0 0 5 3"><use href="#flag-en-svg"/></svg> EN</div>
+                        <div onclick="setLanguage('fr')"><svg class="flag-icon" viewBox="0 0 3 2"><use href="#flag-fr-svg"/></svg> FR</div>
+                        <div onclick="setLanguage('es')"><svg class="flag-icon" viewBox="0 0 3 2"><use href="#flag-es-svg"/></svg> ES</div>
+                    </div>
+                </div>
+
+                <button class="icon-btn" onclick="toggleCart()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <div class="cart-counter" id="cart-count">0</div>
+                </button>
+            </div>
+        </header>
+
+        <!-- SEZIONE MINORI -->
+        <div id="minor-content">
+            <h2 class="minor-products-title" data-i18n="minorTitle">L'unica skincare adatta a te</h2>
+           
+            <div class="minor-grid">
+                <div class="minor-prod-card">
+                    <div onclick="openMinorSpecs('spumone')" style="flex-grow: 1; cursor: pointer;">
+                        <div class="minor-image-container" id="svg-spumonebaby">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19c2.5 0 4.5-2 4.5-4.5 0-2.3-1.8-4.2-4.1-4.4C17.3 6.9 14.5 4 11 4c-3.2 0-5.9 2.4-6.4 5.5-2.2.3-4 2.2-4 4.5 0 2.5 2 4.5 4.5 4.5h12.4z"/></svg>
+                        </div>
+                        <h4>Spumone</h4>
+                        <span class="view-specs-link" data-i18n="discoverMore">Scopri di più</span>
+                    </div>
+                    <div class="card-footer">
+                        <span class="product-price">15,00 €</span>
+                        <button class="btn-add" onclick="addToCart('spumone')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="minor-prod-card">
+                    <div onclick="openMinorSpecs('invisible daily')" style="flex-grow: 1; cursor: pointer;">
+                        <div class="minor-image-container" id="svg-idrasoft">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                        </div>
+                        <h4>Invisible Daily</h4>
+                        <span class="view-specs-link" data-i18n="discoverMore">Scopri di più</span>
+                    </div>
+                    <div class="card-footer">
+                        <span class="product-price">38,00 €</span>
+                        <button class="btn-add" onclick="addToCart('invisible daily')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="minor-prod-card">
+                    <div onclick="openMinorSpecs('kisses burrocacao')" style="flex-grow: 1; cursor: pointer;">
+                        <div class="minor-image-container" id="svg-nuvolalabbra">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 12c.5 1.7 2 3 3.7 3s3.2-1.3 3.7-3M3.3 12c-1.3-.3-2.1-1-2.1-2C1.2 8 3 6 5.5 6s4.3 2 4.3 4c0 1-.8 1.7-2.1 2M3.3 12h3.4m3.7 0h3.4M17 12h3.4m3.7 0c.5 1.7 2 3 3.7 3s3.2-1.3 3.7-3M20.7 12c-1.3-.3-2.1-1-2.1-2C18.6 8 20.4 6 22.9 6s4.3 2 4.3 4c0 1-.8 1.7-2.1 2"/></svg>
+                        </div>
+                        <h4>Kisses Burrocacao</h4>
+                        <span class="view-specs-link" data-i18n="discoverMore">Scopri di più</span>
+                    </div>
+                    <div class="card-footer">
+                        <span class="product-price">9,00 €</span>
+                        <button class="btn-add" onclick="addToCart('kisses burrocacao')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newsletter-wrapper">
+                <h3 data-i18n="newsletterTitle">newsletter veralab</h3>
+                <p data-i18n="newsletterMinorDesc">Consigli su misura per la salute della tua pelle.</p>
+                <div class="newsletter-form">
+                    <input type="email" class="newsletter-input" data-i18n-placeholder="emailPlaceholder" placeholder="Il tuo indirizzo email">
+                    <button class="btn primary" onclick="submitNewsletter(this)" data-i18n="subscribeBtn">Iscriviti</button>
+                </div>
+            </div>
+            <div class="footer-placeholder"></div>
+        </div>
+
+        <!-- SCHEDA TECNICA MINORI -->
+        <div id="minor-detail-section">
+            <button class="btn" onclick="closeMinorSpecs()" style="margin-bottom: 30px; padding: 10px 24px; font-size: 0.85rem;" data-i18n="backToProducts">← Torna ai prodotti</button>
+            <div class="minor-detail-header">
+                <div class="minor-detail-icon" id="minor-spec-icon"></div>
+                <div>
+                    <h2 class="minor-detail-title" id="minor-spec-title">Titolo</h2>
+                    <div id="minor-spec-price" style="font-family: 'Poppins', sans-serif; font-size: 1.6rem; font-weight: 600; color: var(--text-dark); margin-top: 5px;">0,00 €</div>
+                </div>
+            </div>
+            <div class="minor-detail-block">
+                <h4 data-i18n="descTitle">Descrizione</h4>
+                <p id="minor-spec-desc">...</p>
+            </div>
+            <div class="minor-detail-block">
+                <h4 data-i18n="safeTitle">Perché è sicuro per te</h4>
+                <p id="minor-spec-safe">...</p>
+            </div>
+            <div class="minor-detail-block">
+                <h4 data-i18n="useTitle">Come si usa</h4>
+                <p id="minor-spec-use">...</p>
+            </div>
+
+            <button id="btn-minor-detail-add-cart" class="btn primary" style="width: 100%; padding: 16px; font-size: 1rem; margin-top: 20px;" data-i18n="addCartBtn">Aggiungi al carrello</button>
+            <div class="footer-placeholder" style="margin-top:40px;"></div>
+        </div>
+
+        <!-- SEZIONE ADULTI -->
+        <div id="adult-home-section">
+            <section class="hero">
+                <h1>We believe in your skin.<br>You believe in yourself.</h1>
+                <p data-i18n="heroSub">Accompagniamo la salute della tua pelle, celebrando l'unicità della tua storia.</p>
+            </section>
+
+            <section class="shop-section">
+                <div class="section-header">
+                    <h2 data-i18n="bestsellers">Bestsellers</h2>
+                </div>
+               
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="adult-image-container" onclick="openAdultSpecs('spumone')">
+                            <img src="spumone.jpeg" alt="Spumone">
+                        </div>
+                        <div class="product-info">
+                            <h3 onclick="openAdultSpecs('spumone')">Spumone</h3>
+                            <p data-i18n="spumoneAdultDesc">Mousse detergente soffice che purifica in profondità rispettando il film idrolipidico.</p>
+                            <div class="card-footer">
+                                <span class="product-price">18,00 €</span>
+                                <button class="btn-add" onclick="addToCart('spumone')">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="adult-image-container" onclick="openAdultSpecs('luceliquida')">
+                            <img src="luceliquida.jpeg" alt="Luce Liquida">
+                        </div>
+                        <div class="product-info">
+                            <h3 onclick="openAdultSpecs('luceliquida')">Luce Liquida</h3>
+                            <p data-i18n="llAdultDesc">Lozione esfoliante illuminante a base di acido salicilico. Affina la grana e riduce i pori.</p>
+                            <div class="card-footer">
+                                <span class="product-price">26,00 €</span>
+                                <button class="btn-add" onclick="addToCart('luceliquida')">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="adult-image-container" onclick="openAdultSpecs('oliodenso')">
+                            <img src="oliodenso.jpeg" alt="Olio Denso">
+                        </div>
+                        <div class="product-info">
+                            <h3 onclick="openAdultSpecs('oliodenso')">Olio Denso</h3>
+                            <p data-i18n="odAdultDesc">Gel oleoso multitasking ad alto potere nutriente ed elasticizzante. Ideale come struccante.</p>
+                            <div class="card-footer">
+                                <span class="product-price">24,00 €</span>
+                                <button class="btn-add" onclick="addToCart('oliodenso')">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="newsletter-wrapper">
+                <h3 data-i18n="newsletterTitle">newsletter veralab</h3>
+                <p data-i18n="newsletterAdultDesc">Accedi a novità in anteprima e promozioni esclusive.</p>
+                <div class="newsletter-form">
+                    <input type="email" class="newsletter-input" data-i18n-placeholder="emailPlaceholder" placeholder="Il tuo indirizzo email">
+                    <button class="btn primary" onclick="submitNewsletter(this)" data-i18n="subscribeBtn">Iscriviti</button>
+                </div>
+            </div>
+
+            <div class="footer-placeholder"></div>
+        </div>
+
+        <!-- SCHEDA TECNICA ADULTI -->
+        <div id="adult-detail-section">
+            <button class="btn" onclick="closeAdultSpecs()" style="margin-bottom: 20px; padding: 10px 24px; font-size: 0.85rem;" data-i18n="backToProducts">← Torna ai prodotti</button>
+            <div class="spec-container">
+                <div class="spec-image-box" id="adult-spec-image-box"></div>
+                <div class="spec-info-box">
+                    <h2 id="adult-spec-title">Titolo</h2>
+                    <div class="spec-price" id="adult-spec-price">0,00 €</div>
+                    <div class="spec-block">
+                        <h4 data-i18n="benefitsTitle">Benefici e Proprietà</h4>
+                        <p id="adult-spec-benefits">...</p>
+                        <span id="adult-spec-disclaimer" class="disclaimer-text"></span>
+                    </div>
+                    <div class="spec-block">
+                        <h4 data-i18n="useTitle">Modo d'Uso</h4>
+                        <p id="adult-spec-usage">...</p>
+                    </div>
+                    <button id="btn-detail-add-cart" class="btn primary" style="width: 100%; padding: 16px; font-size: 1rem; margin-top: 20px;" data-i18n="addCartBtn">Aggiungi al carrello</button>
+                </div>
+            </div>
+            <div class="footer-placeholder"></div>
+        </div>
+    </div>
+
+    <!-- CARRELLO -->
+    <div id="cart-overlay" onclick="toggleCart()"></div>
+    <div id="cart-sidebar">
+        <div class="cart-header">
+            <h3 data-i18n="cartTitle">Shopping Bag</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items-container"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span data-i18n="cartSubtotal">Subtotale</span>
+                <span id="cart-total-price">0,00 €</span>
+            </div>
+            <button class="btn primary" style="width: 100%; padding: 16px; font-size: 1rem;" data-i18n="cartCheckout">Procedi al Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        const footerHtml = document.getElementById('footer-template').innerHTML;
+        document.querySelectorAll('.footer-placeholder').forEach(el => el.innerHTML = footerHtml);
+
+        // TRANSLATION DICTIONARY
+        const translations = {
+            it: {
+                gatewayTitle: "Welcome to <span class=\"logo-text\">VERA<span>LAB</span></span>",
+                gatewayIntro: "Per offrirti i prodotti più adatti e sicuri per la tua pelle, ti chiediamo di indicare la tua fascia d'età.",
+                changeAge: "Cambia Età",
+                minorTitle: "L'unica skincare adatta a te",
+                discoverMore: "Scopri di più",
+                newsletterTitle: "newsletter veralab",
+                newsletterMinorDesc: "Consigli su misura per la salute della tua pelle.",
+                newsletterAdultDesc: "Accedi a novità in anteprima e promozioni esclusive.",
+                emailPlaceholder: "Il tuo indirizzo email",
+                subscribeBtn: "Iscriviti",
+                backToProducts: "← Torna ai prodotti",
+                descTitle: "Descrizione",
+                safeTitle: "Perché è sicuro per te",
+                useTitle: "Come si usa",
+                addCartBtn: "Aggiungi al carrello",
+                heroSub: "Accompagniamo la salute della tua pelle, celebrando l'unicità della tua storia.",
+                bestsellers: "Bestsellers",
+                benefitsTitle: "Benefici e Proprietà",
+                cartTitle: "Shopping Bag",
+                cartSubtotal: "Subtotale",
+                cartCheckout: "Procedi al Checkout",
+                cartEmpty: "La tua borsa è vuota.",
+                footerDesc: "Progetto universitario a scopo puramente didattico ed esemplificativo. Non ha fini commerciali e non intende in alcun modo violare o intaccare il nome e i diritti del marchio registrato VeraLab.",
+                
+                spumoneMinorDesc: "Detergente a nuvola ultra delicato per detergere senza alterare le pelli giovani.",
+                spumoneMinorSafe: "Senza acidi esfolianti. Formulato con Glicerina vegetale lenitiva.",
+                spumoneMinorUse: "Applica, massaggia dolcemente e risciacqua.",
+                idMinorDesc: "Crema protettiva SPF50.",
+                idMinorSafe: "Perfetta per le pelli giovani, assicura una difesa quotidiana dai raggi UVA e UVB.",
+                idMinorUse: "Spalma una generosa quantità al mattino su pelle detersa.",
+                kbMinorDesc: "Balsamo protettivo intensivo per labbra idratate a lungo.",
+                kbMinorSafe: "Formulato con cere naturali. Privo di siliconi e coloranti aggressivi.",
+                kbMinorUse: "Applica sulle labbra al bisogno.",
+                
+                spumoneAdultDesc: "Mousse detergente soffice che purifica in profondità rispettando il film idrolipidico.",
+                spumoneAdultBenefits: "Mousse detergente soffice che purifica in profondità rispettando il film idrolipidico cutaneo.",
+                spumoneAdultUse: "Applicare 1-2 noci di prodotto sul viso inumidito, massaggiare e risciacquare.",
+                llAdultDesc: "Lozione esfoliante illuminante a base di acido salicilico. Affina la grana e riduce i pori.",
+                llAdultBenefits: "Lozione illuminante con acido salicilico. Affina la grana, riduce i pori dilatati e regola la produzione di sebo.",
+                llAdultUse: "Tamponare sul viso pulito con un dischetto di cotone. Non risciacquare.",
+                llAdultDisc: "Avvertenza: prodotto contenente attivi esfolianti, non adatto alla pelle pediatrica.",
+                odAdultDesc: "Gel oleoso multitasking ad alto potere nutriente ed elasticizzante. Ideale come struccante.",
+                odAdultBenefits: "Gel oleoso a base di estratti vegetali. Rimuove makeup waterproof e nutre intensamente la pelle.",
+                odAdultUse: "Massaggiare su pelle asciutta. Rimuovere emulsionando con acqua tiepida o un panno in microfibra."
+            },
+            en: {
+                gatewayTitle: "Welcome to <span class=\"logo-text\">VERA<span>LAB</span></span>",
+                gatewayIntro: "To offer you the most suitable and safe products for your skin, please indicate your age group.",
+                changeAge: "Change Age",
+                minorTitle: "The only skincare suited for you",
+                discoverMore: "Discover more",
+                newsletterTitle: "veralab newsletter",
+                newsletterMinorDesc: "Tailored advice for the health of your skin.",
+                newsletterAdultDesc: "Get early access to news and exclusive promotions.",
+                emailPlaceholder: "Your email address",
+                subscribeBtn: "Subscribe",
+                backToProducts: "← Back to products",
+                descTitle: "Description",
+                safeTitle: "Why it's safe for you",
+                useTitle: "How to use",
+                addCartBtn: "Add to cart",
+                heroSub: "We support your skin's health, celebrating the uniqueness of your story.",
+                bestsellers: "Bestsellers",
+                benefitsTitle: "Benefits and Properties",
+                cartTitle: "Shopping Bag",
+                cartSubtotal: "Subtotal",
+                cartCheckout: "Proceed to Checkout",
+                cartEmpty: "Your bag is empty.",
+                footerDesc: "University project for educational and illustrative purposes only. It has no commercial purpose and does not intend to violate or affect the name and rights of the registered trademark VeraLab.",
+                
+                spumoneMinorDesc: "Ultra-gentle cloud cleanser to cleanse without altering young skin.",
+                spumoneMinorSafe: "No exfoliating acids. Formulated with soothing vegetable Glycerin.",
+                spumoneMinorUse: "Apply, massage gently and rinse.",
+                idMinorDesc: "Protective cream SPF50.",
+                idMinorSafe: "Perfect for young skin, ensures daily defense against UVA and UVB rays.",
+                idMinorUse: "Apply a generous amount in the morning on cleansed skin.",
+                kbMinorDesc: "Intensive protective balm for long-lasting hydrated lips.",
+                kbMinorSafe: "Formulated with natural waxes. Free of silicones and aggressive dyes.",
+                kbMinorUse: "Apply to lips as needed.",
+                
+                spumoneAdultDesc: "Soft cleansing mousse that deeply purifies while respecting the hydrolipidic film.",
+                spumoneAdultBenefits: "Soft cleansing mousse that deeply purifies while respecting the skin's hydrolipidic film.",
+                spumoneAdultUse: "Apply 1-2 pumps of product to a damp face, massage and rinse.",
+                llAdultDesc: "Illuminating exfoliating lotion based on salicylic acid. Refines texture and reduces pores.",
+                llAdultBenefits: "Illuminating lotion with salicylic acid. Refines texture, reduces enlarged pores and regulates sebum production.",
+                llAdultUse: "Dab on a clean face with a cotton pad. Do not rinse.",
+                llAdultDisc: "Warning: product containing exfoliating active ingredients, not suitable for pediatric skin.",
+                odAdultDesc: "Multitasking oily gel with high nourishing and elasticizing power. Ideal as a makeup remover.",
+                odAdultBenefits: "Oily gel based on plant extracts. Removes waterproof makeup and intensely nourishes the skin.",
+                odAdultUse: "Massage onto dry skin. Remove by emulsifying with warm water or a microfiber cloth."
+            },
+            fr: {
+                gatewayTitle: "Bienvenue chez <span class=\"logo-text\">VERA<span>LAB</span></span>",
+                gatewayIntro: "Pour vous proposer les produits les plus adaptés et les plus sûrs, veuillez indiquer votre tranche d'âge.",
+                changeAge: "Changer d'âge",
+                minorTitle: "La seule skincare adaptée pour vous",
+                discoverMore: "En savoir plus",
+                newsletterTitle: "newsletter veralab",
+                newsletterMinorDesc: "Des conseils sur mesure pour la santé de votre peau.",
+                newsletterAdultDesc: "Accédez en avant-première aux nouveautés et promotions exclusives.",
+                emailPlaceholder: "Votre adresse e-mail",
+                subscribeBtn: "S'inscrire",
+                backToProducts: "← Retour aux produits",
+                descTitle: "Description",
+                safeTitle: "Pourquoi c'est sûr pour vous",
+                useTitle: "Conseils d'utilisation",
+                addCartBtn: "Ajouter au panier",
+                heroSub: "Nous accompagnons la santé de votre peau, en célébrant l'unicité de votre histoire.",
+                bestsellers: "Meilleures ventes",
+                benefitsTitle: "Bienfaits et Propriétés",
+                cartTitle: "Panier",
+                cartSubtotal: "Sous-total",
+                cartCheckout: "Passer à la caisse",
+                cartEmpty: "Votre panier est vide.",
+                footerDesc: "Projet universitaire à des fins purement éducatives et illustratives. Il n'a aucun but commercial et n'a pas l'intention de violer ou d'affecter le nom et les droits de la marque déposée VeraLab.",
+                
+                spumoneMinorDesc: "Nettoyant nuage ultra-doux pour nettoyer sans altérer les peaux jeunes.",
+                spumoneMinorSafe: "Sans acides exfoliantes. Formulé avec de la Glycérine végétale apaisante.",
+                spumoneMinorUse: "Appliquer, masser doucement et rincer.",
+                idMinorDesc: "Crème protectrice SPF50.",
+                idMinorSafe: "Parfaite pour les peaux jeunes, assure une défense quotidienne contre les rayons UVA et UVB.",
+                idMinorUse: "Appliquer une quantité généreuse le matin sur une peau nettoyée.",
+                kbMinorDesc: "Baume protecteur intensif pour des lèvres hydratées durablement.",
+                kbMinorSafe: "Formulé avec des cires naturelles. Sans silicones ni colorants agressifs.",
+                kbMinorUse: "Appliquer sur les lèvres au besoin.",
+                
+                spumoneAdultDesc: "Mousse nettoyante douce qui purifie en profondeur tout en respectant le film hydrolipidique.",
+                spumoneAdultBenefits: "Mousse nettoyante douce qui purifie en profondeur tout en respectant le film hydrolipidique de la peau.",
+                spumoneAdultUse: "Appliquer 1-2 noisettes sur le visage humide, masser et rincer.",
+                llAdultDesc: "Lotion exfoliante illuminatrice à l'acide salicylique. Affine le grain et réduit les pores.",
+                llAdultBenefits: "Lotion illuminatrice à l'acide salicylique. Affine le grain, réduit les pores dilatés et régule le sébum.",
+                llAdultUse: "Tamponner sur le visage propre avec un coton. Ne pas rincer.",
+                llAdultDisc: "Attention : produit contenant des actifs exfoliants, ne convient pas à la peau pédiatrique.",
+                odAdultDesc: "Gel huileux multifonction à haut pouvoir nourrissant et assouplissant. Idéal comme démaquillant.",
+                odAdultBenefits: "Gel huileux à base d'extraits de plantes. Élimine le maquillage waterproof et nourrit intensément.",
+                odAdultUse: "Masser sur peau sèche. Retirer en émulsionnant avec de l'eau tiède ou un chiffon en microfibre."
+            },
+            es: {
+                gatewayTitle: "Bienvenido a <span class=\"logo-text\">VERA<span>LAB</span></span>",
+                gatewayIntro: "Para ofrecerte los productos más adecuados y seguros para tu piel, indica tu grupo de edad.",
+                changeAge: "Cambiar Edad",
+                minorTitle: "El único skincare adecuado para ti",
+                discoverMore: "Descubre más",
+                newsletterTitle: "newsletter veralab",
+                newsletterMinorDesc: "Consejos a medida para la salud de tu piel.",
+                newsletterAdultDesc: "Accede a novedades en primicia y promociones exclusivas.",
+                emailPlaceholder: "Tu correo electrónico",
+                subscribeBtn: "Suscribirse",
+                backToProducts: "← Volver a los productos",
+                descTitle: "Descripción",
+                safeTitle: "Por qué es seguro para ti",
+                useTitle: "Modo de uso",
+                addCartBtn: "Añadir al carrito",
+                heroSub: "Acompañamos la salud de tu piel, celebrando la unicidad de tu historia.",
+                bestsellers: "Más vendidos",
+                benefitsTitle: "Beneficios y Propiedades",
+                cartTitle: "Bolsa de la compra",
+                cartSubtotal: "Subtotal",
+                cartCheckout: "Proceder al Pago",
+                cartEmpty: "Tu bolsa está vacía.",
+                footerDesc: "Proyecto universitario con fines puramente educativos e ilustrativos. No tiene fines comerciales y no pretende violar ni afectar el nombre y los derechos de la marca registrada VeraLab.",
+                
+                spumoneMinorDesc: "Limpiador nube ultra suave para limpiar sin alterar las pieles jóvenes.",
+                spumoneMinorSafe: "Sin ácidos exfoliantes. Formulado con Glicerina vegetal calmante.",
+                spumoneMinorUse: "Aplicar, masajear suavemente y enjuagar.",
+                idMinorDesc: "Crema protectora SPF50.",
+                idMinorSafe: "Perfecta para pieles jóvenes, asegura una defensa diaria contra los rayos UVA y UVB.",
+                idMinorUse: "Aplica una cantidad generosa por la mañana sobre la piel limpia.",
+                kbMinorDesc: "Bálsamo protector intensivo para labios hidratados por mucho tiempo.",
+                kbMinorSafe: "Formulado con ceras naturales. Libre de siliconas y colorantes agresivos.",
+                kbMinorUse: "Aplicar en los labios según sea necesario.",
+                
+                spumoneAdultDesc: "Mousse limpiadora suave que purifica en profundidad respetando el manto hidrolipídico.",
+                spumoneAdultBenefits: "Mousse limpiadora suave que purifica en profundidad respetando el manto hidrolipídico.",
+                spumoneAdultUse: "Aplicar 1-2 nueces de producto sobre el rostro humedecido, masajear y enjuagar.",
+                llAdultDesc: "Loción exfoliante iluminadora a base de ácido salicílico. Afina la textura y reduce los poros.",
+                llAdultBenefits: "Loción iluminadora con ácido salicílico. Afina la textura, reduce los poros dilatados y regula el sebo.",
+                llAdultUse: "Dar toquecitos sobre el rostro limpio con un disco de algodón. No enjuagar.",
+                llAdultDisc: "Advertencia: producto que contiene activos exfoliantes, no apto para piel pediátrica.",
+                odAdultDesc: "Gel oleoso multifunción de alto poder nutritivo y elastizante. Ideal como desmaquillante.",
+                odAdultBenefits: "Gel oleoso a base de extractos vegetales. Elimina el maquillaje waterproof y nutre intensamente la piel.",
+                odAdultUse: "Masajear sobre la piel seca. Retirer emulsionando con agua tibia o un paño de microfibra."
+            }
+        };
+
+        const minorKeyMap = {
+            'spumone': { desc: 'spumoneMinorDesc', safe: 'spumoneMinorSafe', use: 'spumoneMinorUse' },
+            'invisible daily': { desc: 'idMinorDesc', safe: 'idMinorSafe', use: 'idMinorUse' },
+            'kisses burrocacao': { desc: 'kbMinorDesc', safe: 'kbMinorSafe', use: 'kbMinorUse' }
+        };
+
+        const adultKeyMap = {
+            'spumone': { desc: 'spumoneAdultDesc', benefits: 'spumoneAdultBenefits', use: 'spumoneAdultUse' },
+            'luceliquida': { desc: 'llAdultDesc', benefits: 'llAdultBenefits', use: 'llAdultUse', disc: 'llAdultDisc' },
+            'oliodenso': { desc: 'odAdultDesc', benefits: 'odAdultBenefits', use: 'odAdultUse' }
+        };
+
+        let currentLang = 'it';
+        let currentOpenedMinorId = null;
+        let currentOpenedAdultId = null;
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            const codes = { it: 'IT', en: 'EN', fr: 'FR', es: 'ES' };
+            const viewBoxes = { it: '0 0 3 2', en: '0 0 5 3', fr: '0 0 3 2', es: '0 0 3 2' };
+           
+            // Update code texts
+            document.querySelectorAll('.current-lang-code').forEach(el => el.innerText = codes[lang]);
+            
+            // Update SVG references dynamically based on language
+            document.querySelectorAll('.current-lang-flag-svg').forEach(svg => {
+                svg.setAttribute('viewBox', viewBoxes[lang]);
+                svg.innerHTML = `<use href="#flag-${lang}-svg"/>`;
+            });
+            
+            // Hide dropdown menus
+            document.querySelectorAll('.lang-menu').forEach(el => el.classList.remove('show'));
+
+            // Text elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if(translations[lang][key]) el.innerHTML = translations[lang][key];
+            });
+
+            // Input placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if(translations[lang][key]) el.placeholder = translations[lang][key];
+            });
+            
+            if(minorDetailSection.style.display === 'block' && currentOpenedMinorId) openMinorSpecs(currentOpenedMinorId);
+            if(adultDetailSection.style.display === 'block' && currentOpenedAdultId) openAdultSpecs(currentOpenedAdultId);
+            
+            updateCartUI();
+        }
+
+        function toggleLangMenu(menuId) {
+            const menu = document.getElementById(menuId);
+            const isShowing = menu.classList.contains('show');
+            document.querySelectorAll('.lang-menu').forEach(el => el.classList.remove('show'));
+            if (!isShowing) menu.classList.add('show');
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.closest('.lang-selector')) {
+                document.querySelectorAll('.lang-menu').forEach(el => el.classList.remove('show'));
+            }
+            if (event.target === document.getElementById('cart-overlay')) toggleCart();
+        }
+
+        const minorDB = {
+            spumone: { title: "Spumone", price: 15.00, svgId: "svg-spumonebaby", svgMarkup: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19c2.5 0 4.5-2 4.5-4.5 0-2.3-1.8-4.2-4.1-4.4C17.3 6.9 14.5 4 11 4c-3.2 0-5.9 2.4-6.4 5.5-2.2.3-4 2.2-4 4.5 0 2.5 2 4.5 4.5 4.5h12.4z"/></svg>` },
+            "invisible daily": { title: "Invisible Daily", price: 38.00, svgId: "svg-idrasoft", svgMarkup: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>` },
+            "kisses burrocacao": { title: "Kisses Burrocacao", price: 9.00, svgId: "svg-nuvolalabbra", svgMarkup: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 12c.5 1.7 2 3 3.7 3s3.2-1.3 3.7-3M3.3 12c-1.3-.3-2.1-1-2.1-2C1.2 8 3 6 5.5 6s4.3 2 4.3 4c0 1-.8 1.7-2.1 2M3.3 12h3.4m3.7 0h3.4M17 12h3.4m3.7 0c.5 1.7 2 3 3.7 3s3.2-1.3 3.7-3M20.7 12c-1.3-.3-2.1-1-2.1-2C18.6 8 20.4 6 22.9 6s4.3 2 4.3 4c0 1-.8 1.7-2.1 2"/></svg>` }
+        };
+
+        const adultDB = {
+            spumone: { title: "Spumone", price: 18.00, imgFile: "spumone.jpeg" },
+            luceliquida: { title: "Luce Liquida", price: 26.00, imgFile: "luceliquida.jpeg" },
+            oliodenso: { title: "Olio Denso", price: 24.00, imgFile: "oliodenso.jpeg" }
+        };
+
+        let cart = [];
+
+        function addToCart(productId) {
+            const product = adultDB[productId] || minorDB[productId];
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) { existingItem.quantity += 1; }
+            else { cart.push({ id: productId, ...product, quantity: 1 }); }
+           
+            updateCartUI();
+           
+            const counter = document.getElementById('cart-count');
+            counter.style.transform = 'scale(1.3)';
+            setTimeout(() => counter.style.transform = 'scale(1)', 200);
+           
+            if(!document.getElementById('cart-sidebar').classList.contains('open')) toggleCart();
+        }
+
+        function changeQuantity(index, delta) {
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').innerText = totalCount;
+           
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+            let total = 0;
+
+            if(cart.length === 0) {
+                container.innerHTML = `<p style="text-align:center; color:#999; margin-top:30px; font-weight:300;">${translations[currentLang].cartEmpty}</p>`;
+            } else {
+                cart.forEach((item, index) => {
+                    total += item.price * item.quantity;
+                   
+                    let mediaContent = '';
+                    if (item.imgFile) {
+                        mediaContent = `<img src="${item.imgFile}" alt="${item.title}">`;
+                    } else if (item.svgMarkup) {
+                        mediaContent = item.svgMarkup;
+                    }
+
+                    container.innerHTML += `
+                        <div class="cart-item">
+                            <div class="cart-item-info">
+                                <div class="cart-item-media">
+                                    ${mediaContent}
+                                </div>
+                                <div class="cart-item-details">
+                                    <div class="cart-item-title">${item.title}</div>
+                                    <div class="cart-item-price">${(item.price * item.quantity).toFixed(2).replace('.', ',')} €</div>
+                                </div>
+                            </div>
+                            <div class="cart-quantity-controls">
+                                <button class="qty-btn" onclick="changeQuantity(${index}, -1)">-</button>
+                                <span class="qty-val">${item.quantity}</span>
+                                <button class="qty-btn" onclick="changeQuantity(${index}, 1)">+</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            document.getElementById('cart-total-price').innerText = total.toFixed(2).replace('.', ',') + ' €';
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            if (sidebar.classList.contains('open')) {
+                sidebar.classList.remove('open');
+                overlay.style.opacity = '0';
+                setTimeout(() => overlay.style.display = 'none', 300);
+            } else {
+                sidebar.classList.add('open');
+                overlay.style.display = 'block';
+                setTimeout(() => overlay.style.opacity = '1', 10);
+            }
+        }
+
+        const overlayMain = document.getElementById('gateway-overlay');
+        const choiceContent = document.getElementById('choice-content');
+        const minorContent = document.getElementById('minor-content');
+        const minorDetailSection = document.getElementById('minor-detail-section');
+        const mainStoreContent = document.getElementById('main-store-content');
+        const adultHomeSection = document.getElementById('adult-home-section');
+        const adultDetailSection = document.getElementById('adult-detail-section');
+       
+        function showMinorMain() {
+            overlayMain.style.display = 'none';
+            mainStoreContent.style.display = 'block';
+            minorContent.style.display = 'block';
+            minorDetailSection.style.display = 'none';
+            adultHomeSection.style.display = 'none';
+            adultDetailSection.style.display = 'none';
+            window.scrollTo(0,0);
+        }
+
+        function returnToGateway() {
+            mainStoreContent.style.display = 'none';
+            overlayMain.style.display = 'flex';
+            choiceContent.style.display = 'block';
+            minorContent.style.display = 'none';
+            minorDetailSection.style.display = 'none';
+            adultHomeSection.style.display = 'none';
+            adultDetailSection.style.display = 'none';
+            overlayMain.scrollTop = 0;
+        }
+
+        function openMinorSpecs(id) {
+            currentOpenedMinorId = id;
+            const prod = minorDB[id];
+            const tKeys = minorKeyMap[id];
+            
+            document.getElementById('minor-spec-title').innerText = prod.title;
+            document.getElementById('minor-spec-price').innerText = prod.price.toFixed(2).replace('.', ',') + ' €';
+            
+            document.getElementById('minor-spec-desc').innerText = translations[currentLang][tKeys.desc];
+            document.getElementById('minor-spec-safe').innerText = translations[currentLang][tKeys.safe];
+            document.getElementById('minor-spec-use').innerText = translations[currentLang][tKeys.use];
+           
+            const originalSvg = document.getElementById(prod.svgId).querySelector('svg');
+            document.getElementById('minor-spec-icon').innerHTML = originalSvg.outerHTML;
+
+            document.getElementById('btn-minor-detail-add-cart').onclick = function() { addToCart(id); };
+
+            minorContent.style.display = 'none';
+            minorDetailSection.style.display = 'block';
+            window.scrollTo(0,0);
+        }
+
+        function closeMinorSpecs() {
+            currentOpenedMinorId = null;
+            minorDetailSection.style.display = 'none';
+            minorContent.style.display = 'block';
+            window.scrollTo(0,0);
+        }
+
+        function enterAdultSite() {
+            overlayMain.style.display = 'none';
+            mainStoreContent.style.display = 'block';
+            adultHomeSection.style.display = 'block';
+            adultDetailSection.style.display = 'none';
+            minorContent.style.display = 'none';
+            minorDetailSection.style.display = 'none';
+            window.scrollTo(0,0);
+        }
+
+        function openAdultSpecs(id) {
+            currentOpenedAdultId = id;
+            const prod = adultDB[id];
+            const tKeys = adultKeyMap[id];
+            
+            document.getElementById('adult-spec-title').innerText = prod.title;
+            document.getElementById('adult-spec-price').innerText = prod.price.toFixed(2).replace('.', ',') + ' €';
+            
+            document.getElementById('adult-spec-benefits').innerText = translations[currentLang][tKeys.benefits];
+            document.getElementById('adult-spec-usage').innerText = translations[currentLang][tKeys.use];
+            document.getElementById('adult-spec-image-box').innerHTML = `<img src="${prod.imgFile}" alt="${prod.title}">`;
+            
+            const discEl = document.getElementById('adult-spec-disclaimer');
+            discEl.innerText = tKeys.disc ? translations[currentLang][tKeys.disc] : '';
+
+            document.getElementById('btn-detail-add-cart').onclick = function() { addToCart(id); };
+
+            adultHomeSection.style.display = 'none';
+            adultDetailSection.style.display = 'block';
+            window.scrollTo(0,0);
+        }
+
+        function closeAdultSpecs() {
+            currentOpenedAdultId = null;
+            adultDetailSection.style.display = 'none';
+            adultHomeSection.style.display = 'block';
+            window.scrollTo(0,0);
+        }
+
+        function submitNewsletter(btn) {
+            const form = btn.closest('.newsletter-form');
+            const input = form.querySelector('.newsletter-input');
+            const emailValue = input.value.trim().toLowerCase();
+
+            if (emailValue.includes('.it') || emailValue.includes('.com') || emailValue.includes('.es') || emailValue.includes('.fr')) {
+                alert("Iscrizione effettuata con successo! Abbiamo inviato un'email di conferma al tuo indirizzo per attivare il servizio.");
+                input.value = '';
+            } else {
+                alert("Errore: l'indirizzo email inserito non è valido. Verificare il formato.");
+            }
+        }
+
+        // Initialize mapping and svg loading
+        setLanguage('it');
+
+    </script>
+</body>
+</html>
